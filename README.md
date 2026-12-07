@@ -1,0 +1,23 @@
+# Private payout (Safe App)
+
+A Safe App that pays an ERC-5564 stealth meta-address from a Safe. One Safe transaction holds two calls:
+the transfer to a fresh one-time address and the announcement on the canonical ERC-5564 Announcer
+(`0x55649E01B5Df198D18D95b5cc5051630cfD45564`). They execute together or not at all.
+
+- Native ETH and any ERC-20 (decimals read from the token).
+- Recipient: paste `st:eth:0x...`, or a normal address that registered in the canonical ERC-6538 Registry
+  (`0x6538E6bf4B0eBd30A8Ea093027Ac2422ce5d6538`, scheme 1).
+- Networks: Ethereum, Base, Arbitrum One, Sepolia. Off elsewhere.
+- No keys, no backend. Uses `@ephmoney/stealth-receive` 0.3.0 and `@safe-global/safe-apps-sdk`.
+- The recipient finds and spends the payment with any ERC-5564 receiver (ephemeral /receive, the MetaMask Snap).
+
+## Run
+    npm i && npm test && npm run typecheck && npm run build
+    npm run e2e      # headless Chrome inside a simulated Safe host (postMessage), ETH, ERC-20, registry miss, junk input
+
+## Use in Safe{Wallet}
+Apps, My custom apps, Add custom app, paste the URL where `dist/` is served. `manifest.json` must be served
+with `Access-Control-Allow-Origin: *`. Safe App Store listing is paused by Safe, so this is a custom app.
+
+## Status
+Local build only. Not deployed. Tests: 9 unit tests plus the e2e script. Not yet run inside the real Safe{Wallet} UI.

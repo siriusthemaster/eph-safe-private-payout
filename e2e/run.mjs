@@ -1,0 +1,24 @@
+import { chromium } from "/workspace/eph_prototype/node_modules/playwright-core/index.mjs";
+import http from "node:http"; import fs from "node:fs"; import path from "node:path";
+const root = "/workspace/safe_app_0712/dist";
+const srv = http.createServer((q, r) => { const f = path.join(root, q.url === "/" ? "index.html" : q.url.split("?")[0]); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader("content-type", f.endsWith(".js") ? "text/javascript" : f.endsWith(".html") ? "text/html" : "application/octet-stream"); r.end(fs.readFileSync(f)); }).listen(4599);
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage({ viewport: { width: 640, height: 820 } });
+const errs = []; p.on("pageerror", (e) => errs.push(String(e)));
+await p.goto("http://localhost:4599/host.html"); await p.waitForTimeout(1500);
+const f = p.frameLocator("#f");
+console.log("ctx:", await f.locator("#ctx").textContent());
+// meta from SDK keys
+import { generateStealthKeys, metaUri } from "/workspace/safe_app_0712/node_modules/@ephmoney/stealth-receive/dist/index.js";
+const keys = generateStealthKeys(); const meta = metaUri(keys.metaAddress);
+await f.locator("#to").fill(meta); await f.locator("#amount").fill("0.01"); await f.locator("#go").click(); await p.waitForTimeout(800);
+console.log("ETH out:", await f.locator("#out").textContent());
+console.log("ETH sent:", JSON.stringify(await p.evaluate(() => window.sent)).slice(0, 600));
+await f.locator("#asset").selectOption("erc20"); await f.locator("#token").fill("0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"); await f.locator("#amount").fill("250.5"); await f.locator("#go").click(); await p.waitForTimeout(800);
+console.log("ERC20 sent:", JSON.stringify(await p.evaluate(() => window.sent)).slice(0, 700));
+await f.locator("#to").fill("0x" + "ab".repeat(20)); await f.locator("#go").click(); await p.waitForTimeout(800);
+console.log("registry miss:", await f.locator("#out").textContent());
+await f.locator("#to").fill("junk"); await f.locator("#go").click(); await p.waitForTimeout(500);
+console.log("junk:", await f.locator("#out").textContent());
+await p.screenshot({ path: "/workspace/safe_app_0712/e2e/shot.png" });
+console.log("pageerrors:", errs); await b.close(); srv.close();

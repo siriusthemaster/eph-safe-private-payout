@@ -1,0 +1,26 @@
+{
+  "name": "eph-safe-private-payout",
+  "version": "0.1.0",
+  "description": "Safe App: pay an ERC-5564 stealth meta-address from a Safe in one batched transaction",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "vite build && cp e2e/host.html dist/host.html && node e2e/run.mjs; rm -f dist/host.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@ephmoney/stealth-receive": "^0.3.0",
+    "@safe-global/safe-apps-sdk": "^9.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

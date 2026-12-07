@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private payout</title>
+<style>
+  :root{color-scheme:dark light;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{margin:0;padding:20px;background:#0b0d10;color:#e8eaed}
+  main{max-width:560px;margin:0 auto}
+  h1{font-size:20px;margin:0 0 4px}
+  p.sub{margin:0 0 18px;color:#9aa0a6;font-size:14px;line-height:1.45}
+  label{display:block;font-size:13px;color:#9aa0a6;margin:14px 0 6px}
+  input,select{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:1px solid #2b3036;background:#14181d;color:inherit;font:inherit}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  button{margin-top:18px;padding:12px 16px;border-radius:8px;border:0;background:#12ff80;color:#000;font-weight:600;font:inherit;font-weight:600;cursor:pointer;width:100%}
+  button:disabled{opacity:.5;cursor:default}
+  .box{margin-top:16px;padding:12px;border-radius:8px;background:#14181d;border:1px solid #2b3036;font-size:13px;line-height:1.5;word-break:break-all}
+  .err{border-color:#a33;color:#f5a3a3}.ok{border-color:#1a7f4b}
+  .note{margin-top:22px;color:#9aa0a6;font-size:12px;line-height:1.5}
+  code{font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Private payout</h1>
+  <p class="sub">Pay a recipient's ERC-5564 stealth meta-address from your Safe. Each payment goes to a fresh one-time address that only the recipient can find. The transfer and the announcement are one Safe transaction.</p>
+  <div id="ctx" class="box">Connecting to Safe...</div>
+
+  <label for="to">Recipient meta-address (st:eth:0x...) or a registered address</label>
+  <input id="to" placeholder="st:eth:0x02... or 0x... (looked up in the ERC-6538 Registry)" autocomplete="off" spellcheck="false">
+
+  <div class="row">
+    <div>
+      <label for="asset">Asset</label>
+      <select id="asset"><option value="eth">Native ETH</option><option value="erc20">ERC-20 token</option></select>
+    </div>
+    <div>
+      <label for="amount">Amount</label>
+      <input id="amount" inputmode="decimal" placeholder="0.0" autocomplete="off">
+    </div>
+  </div>
+  <div id="tokenrow" hidden>
+    <label for="token">Token address</label>
+    <input id="token" placeholder="0x..." autocomplete="off" spellcheck="false">
+  </div>
+
+  <button id="go" disabled>Propose private payout</button>
+  <div id="out" class="box" hidden></div>
+
+  <p class="note">Stealth hides who received the payment. The Safe, the amount and the time stay public. The recipient finds the payment by scanning announcements with their viewing key and opens it with their spending key. This app never sees either key. Open source: MIT. Check the first payment on a testnet.</p>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

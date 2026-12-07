@@ -1,0 +1,5 @@
+{
+  "name": "Private payout",
+  "description": "Pay an ERC-5564 stealth meta-address from your Safe. One batched transaction: transfer to a fresh one-time address plus the announcement.",
+  "iconPath": "icon.svg"
+}

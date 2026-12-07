@@ -16,8 +16,9 @@ the transfer to a fresh one-time address and the announcement on the canonical E
     npm run e2e      # headless Chrome inside a simulated Safe host (postMessage), ETH, ERC-20, registry miss, junk input
 
 ## Use in Safe{Wallet}
-Apps, My custom apps, Add custom app, paste the URL where `dist/` is served. `manifest.json` must be served
-with `Access-Control-Allow-Origin: *`. Safe App Store listing is paused by Safe, so this is a custom app.
+Live custom app: https://eph.money/safe-app/
+
+In Safe{Wallet}: Apps, My custom apps, Add custom app, paste that URL. Safe App Store listing is paused by Safe, so this is a custom app.
 
 ## Status
-Local build only. Not deployed. Tests: 9 unit tests plus the e2e script. Not yet run inside the real Safe{Wallet} UI.
+Deployed at https://eph.money/safe-app/. Tests: 9 unit tests plus the e2e script in a simulated Safe host. A programmatic Sepolia payout is documented separately. Opening the flow inside the Safe{Wallet} web UI still needs a browser.

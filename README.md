@@ -1,5 +1,8 @@
 # Private payout (Safe App)
 
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![live](https://img.shields.io/badge/live-eph.money%2Fsafe--app-blue)](https://eph.money/safe-app/)
+
 A Safe App that pays an ERC-5564 stealth meta-address from a Safe. One Safe transaction holds two calls:
 the transfer to a fresh one-time address and the announcement on the canonical ERC-5564 Announcer
 (`0x55649E01B5Df198D18D95b5cc5051630cfD45564`). They execute together or not at all.
